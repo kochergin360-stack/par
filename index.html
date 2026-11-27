@@ -92,12 +92,10 @@
   .keys span.hit { background: var(--p-accent); color: #fff; }
 
   /* D: the guest card that tilts under the pointer */
-  .ticket-col { display: flex; justify-content: center; perspective: 1000px; }
+  .ticket-col { display: flex; justify-content: center; perspective: 650px; padding-block: var(--s-6); }
   .ticket { position: relative; width: min(460px, 100%); aspect-ratio: 1.6; padding: clamp(20px, 3vw, 32px); border-radius: 22px;
     background: var(--p-accent); color: #fff; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; will-change: transform;
-    box-shadow: 0 30px 60px -30px rgba(120,45,20,.6);
-    -webkit-mask: radial-gradient(circle 14px at 0 58%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 58%, #0000 98%, #000) right / 51% 100% no-repeat;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--ts, 1)); transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform;    -webkit-mask: radial-gradient(circle 14px at 0 58%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 58%, #0000 98%, #000) right / 51% 100% no-repeat;
             mask: radial-gradient(circle 14px at 0 58%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 58%, #0000 98%, #000) right / 51% 100% no-repeat; }
   .ticket::after { content: ""; position: absolute; inset: 0; pointer-events: none;
     background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255,255,255,.28), rgba(255,255,255,0) 45%); }
@@ -384,9 +382,13 @@
     const zone = t.parentElement;
     zone.addEventListener('pointermove', e => { const r = t.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      t.style.setProperty('--ry', ((x - .5) * 16).toFixed(2) + 'deg'); t.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+      const cx = Math.max(-.6, Math.min(.6, x - .5)), cy = Math.max(-.6, Math.min(.6, y - .5));
+      t.style.transition = 'transform .12s ease-out';
+      t.style.setProperty('--ry', (cx * 40).toFixed(2) + 'deg'); t.style.setProperty('--rx', (-cy * 30).toFixed(2) + 'deg');
+      t.style.setProperty('--ts', '1.04');
       t.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); t.style.setProperty('--my', (y * 100).toFixed(1) + '%'); });
-    zone.addEventListener('pointerleave', () => { ['--rx', '--ry', '--mx', '--my'].forEach(p => t.style.removeProperty(p)); });
+    zone.addEventListener('pointerleave', () => { t.style.transition = '';
+      ['--rx', '--ry', '--ts', '--mx', '--my'].forEach(p => t.style.removeProperty(p)); });
   }
 })();
 </script>

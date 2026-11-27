@@ -18,7 +18,7 @@
 <meta name="page-kind" content="place">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..700&family=Unbounded:wght@500..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -28,13 +28,13 @@
 <style>
 :root {
   --p-bg: #ddd6c6; --p-surface: #d2cab8; --p-ink: #2a2a26; --p-muted: #55534b;
-  --p-accent: #4f6238; --p-accent-ink: #ffffff; --p-action: #4f6238; --p-action-ink: #ffffff;
-  --p-inv-bg: #2a2a26; --p-inv-surface: #353430; --p-inv-ink: #ddd6c6; --p-inv-muted: #a39e92;
-  --p-inv-accent: #ddd6c6; --p-inv-accent-ink: #2a2a26; --p-inv-action: #ddd6c6; --p-inv-action-ink: #2a2a26;
-  --font-display: "Nunito", system-ui, sans-serif;
+  --p-accent: #a5452a; --p-accent-ink: #ffffff; --p-action: #a5452a; --p-action-ink: #ffffff;
+  --p-inv-bg: #2b211c; --p-inv-surface: #3a2d26; --p-inv-ink: #efe6d6; --p-inv-muted: #b5a797;
+  --p-inv-accent: #e8a27f; --p-inv-accent-ink: #2b211c; --p-inv-action: #e8a27f; --p-inv-action-ink: #2b211c;
+  --font-display: "Unbounded", "Nunito", system-ui, sans-serif;
   --font-text: "Nunito", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.02em;
+  --display-weight: 600;
+  --display-tracking: -0.035em;
 }
 </style>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
@@ -55,6 +55,61 @@
   .head-row { align-items: start; }
   .head-row > h2, .head-row > p { margin: 0; }
   @media (min-width: 1024px) and (max-width: 1279px) { .wall img { aspect-ratio: 1 / 2; } }
+
+  /* A: the name set huge over the hero photograph, and the rolling word in the h1 */
+  .hero__word { position: absolute; left: 0; right: 0; top: var(--nav); height: var(--photo); z-index: 1; pointer-events: none;
+    display: flex; align-items: flex-end; background: linear-gradient(to top, rgba(28,20,16,.55), rgba(28,20,16,0) 55%); }
+  .hero__word .wrap { width: 100%; }
+  .hero__word span { display: block; font-family: "Unbounded", sans-serif; font-weight: 800; font-size: clamp(96px, 21vw, 330px);
+    line-height: .78; letter-spacing: -.06em; color: #f6efe4; padding-bottom: clamp(14px, 2vw, 28px); }
+  .hero--place .hero__text > h1 { font-size: clamp(34px, 4.1vw, 60px); line-height: 1.08; }
+  .roll { display: inline-block; color: var(--accent); white-space: nowrap; }
+  .roll__w { display: inline-block; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .45s; }
+  .roll__w.is-out { transform: translateY(-45%); opacity: 0; }
+  .roll__w.is-pre { transform: translateY(45%); opacity: 0; transition: none; }
+  h2 { letter-spacing: -0.035em; }
+
+  /* B: the roast band on dark ground */
+  #roast.ground-inverse { background: var(--bg); color: var(--ink); }
+  #roast .link { color: var(--accent); }
+
+  /* C: the Telegram bot in a phone */
+  .phone-col { display: flex; justify-content: center; align-items: center; }
+  .phone { width: min(300px, 100%); aspect-ratio: 9 / 18; border-radius: 46px; background: #1f1915; padding: 11px;
+    box-shadow: 0 40px 70px -30px rgba(43,33,28,.55), inset 0 0 0 2px #3a2d26; }
+  .phone__screen { height: 100%; border-radius: 36px; overflow: hidden; display: flex; flex-direction: column; background: #ece4d5; }
+  .phone__head { display: flex; align-items: center; gap: 10px; padding: 26px 16px 12px; background: #fbf8f2; font-size: 14px; line-height: 1.2; }
+  .phone__head small { display: block; color: #8a8175; font-size: 12px; }
+  .phone__ava { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--p-accent); color: #fff; display: grid; place-items: center;
+    font: 700 11px/1 "Unbounded", sans-serif; }
+  .chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 14px 12px; }
+  .msg { max-width: 82%; align-self: flex-start; padding: 8px 12px; border-radius: 16px 16px 16px 4px; background: #fff; color: #2a2a26;
+    font-size: 14px; line-height: 1.35; opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .35s, transform .35s; }
+  .msg--me { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: #f4d6c6; }
+  .msg.on { opacity: 1; transform: none; }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .keys span { padding: 5px 10px; border-radius: 10px; background: #f3ede2; font-size: 13px; }
+  .keys span.hit { background: var(--p-accent); color: #fff; }
+
+  /* D: the guest card that tilts under the pointer */
+  .ticket-col { display: flex; justify-content: center; perspective: 1000px; }
+  .ticket { position: relative; width: min(460px, 100%); aspect-ratio: 1.6; padding: clamp(20px, 3vw, 32px); border-radius: 22px;
+    background: var(--p-accent); color: #fff; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; will-change: transform;
+    box-shadow: 0 30px 60px -30px rgba(120,45,20,.6);
+    -webkit-mask: radial-gradient(circle 14px at 0 58%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 58%, #0000 98%, #000) right / 51% 100% no-repeat;
+            mask: radial-gradient(circle 14px at 0 58%, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 14px at 100% 58%, #0000 98%, #000) right / 51% 100% no-repeat; }
+  .ticket::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255,255,255,.28), rgba(255,255,255,0) 45%); }
+  .ticket__top, .ticket__foot { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; }
+  .ticket__brand { font: 800 clamp(28px, 3.4vw, 40px)/1 "Unbounded", sans-serif; letter-spacing: -.05em; }
+  .ticket__cups { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(6px, 1.2vw, 12px); }
+  .cup { aspect-ratio: 1; border-radius: 50%; border: 2px dashed rgba(255,255,255,.55); display: grid; place-items: center; font-size: 11px; text-align: center; line-height: 1.1; }
+  .cup.is-done { background: #fff; border: 0; }
+  .cup.is-done::before { content: ""; width: 46%; height: 46%; background: var(--p-accent);
+    -webkit-mask: url("favicon.svg") center / contain no-repeat; mask: url("favicon.svg") center / contain no-repeat; }
+  .cup.is-gift { border-style: solid; border-color: #fff; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { .ticket { transform: none; } .msg { transition: none; } }
   @media (min-width: 640px) and (max-width: 1023px) {
     #visit .pl-photo > img { max-height: 420px; }
     #menu .menu-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -72,6 +127,10 @@
     #visit .visit__rows { display: none; }
     .order-form { padding: 0; border: 0; background: none; }
     #order .pl-photo { display: none; }
+    main > .hero--place:has(> .hero__bg[data-phone-fill]):has(> .wrap) > .hero__word { grid-row: 1 / 2; grid-column: 1 / -1; top: 0; height: min(calc(100% - var(--hgap)), 125vw); }
+    .phone { width: 260px; }
+    .phone-col { margin-top: var(--s-6); }
+    .ticket-col { margin-top: var(--s-6); }
   }
 </style>
 </head>
@@ -103,10 +162,11 @@
 <main id="top">
   <section class="hero hero--place" data-enter aria-labelledby="hero-h">
     <picture class="hero__bg" data-phone-fill><source media="(max-width: 639px)" srcset="assets/img/photo-m147143894-780x975.webp 780w" sizes="100vw"><img src="assets/img/photo-m147143894-1800.webp" srcset="assets/img/photo-m147143894-1200.webp 1200w, assets/img/photo-m147143894-1800.webp 1800w, assets/img/photo-m147143894-2400.webp 2400w" sizes="100vw" width="1800" height="1200" alt="Щуп с зёрнами, вынутый из барабана обжарочной машины" fetchpriority="high" decoding="async" data-source="library-057" data-subject="roast" style="object-position: 50% 50%"></picture>
+    <div class="hero__word" aria-hidden="true"><div class="wrap"><span>ПАР</span></div></div>
     <div class="wrap"><div class="hero-text">
       <div class="hero__text">
-        <h1 id="hero-h">Кофейня и обжарка на Жуковского</h1>
-        <p class="hero__lead">Эспрессо, фильтр и зерно своей обжарки. Будни с <span data-assumed>7:30</span>, выходные с <span data-assumed>9:00</span>.</p>
+        <h1 id="hero-h">Кофе, ради которого <span class="roll" data-words="просыпаются|сворачивают|возвращаются"><span class="roll__w">просыпаются</span></span></h1>
+        <p class="hero__lead">Кофейня и обжарка на Жуковского. Эспрессо, фильтр и зерно своей обжарки. Будни с <span data-assumed>7:30</span>, выходные с <span data-assumed>9:00</span>.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#order">Заказать заранее<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
       </div>
     </div></div>
@@ -179,7 +239,7 @@
     </div>
   </section>
 
-  <section class="section" id="roast" aria-labelledby="roast-h">
+  <section class="section ground-inverse" id="roast" aria-labelledby="roast-h">
     <div class="wrap">
       <div class="grid head-row">
         <h2 id="roast-h" class="span-6">Обжариваем зерно сами</h2>
@@ -190,6 +250,22 @@
         <a class="m-zoom" href="#order" aria-label="Заказать ристретто заранее"><img src="assets/img/photo-m28989985-pt600.webp" srcset="assets/img/photo-m28989985-pt340.webp 340w, assets/img/photo-m28989985-pt600.webp 600w" sizes="(max-width: 639px) 165px, (max-width: 1023px) 336px, 300px" width="600" height="900" alt="Ристретто из бездонного холдера стекает в маленькую чашку" loading="lazy" decoding="async" data-source="library-057" data-subject="bar"></a>
         <a class="m-zoom" href="#order" aria-label="Заказать зерно этой недели"><img src="assets/img/photo-m147143898-pt600.webp" srcset="assets/img/photo-m147143898-pt340.webp 340w, assets/img/photo-m147143898-pt600.webp 600w" sizes="(max-width: 639px) 165px, (max-width: 1023px) 336px, 300px" width="600" height="900" alt="Щуп со свежеобжаренным зерном на фоне барабана" loading="lazy" decoding="async" data-source="library-057" data-subject="roast"></a>
         <a class="m-zoom" href="#order" aria-label="Заказать эспрессо из нашего зерна"><img src="assets/img/photo-m61714648-pt600.webp" srcset="assets/img/photo-m61714648-pt340.webp 340w, assets/img/photo-m61714648-pt600.webp 600w" sizes="(max-width: 639px) 165px, (max-width: 1023px) 336px, 300px" width="600" height="900" alt="Эспрессо наливают из маленького питчера в чашку на деревянной стойке" loading="lazy" decoding="async" data-source="library-057" data-subject="hands"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="club" aria-labelledby="club-h">
+    <div class="wrap grid grid--top" style="align-items: center">
+      <div class="span-5 section-head">
+        <h2 id="club-h">Шестой кофе в подарок</h2>
+        <p>Карта гостя живёт в нашем Telegram-боте: бариста отмечает каждую чашку, шестая бесплатно. Картонки в кошельке больше не нужны.</p>
+      </div>
+      <div class="span-6 start-7 ticket-col">
+        <div class="ticket" data-tilt role="img" aria-label="Карта гостя: четыре чашки из шести отмечены">
+          <div class="ticket__top"><span class="ticket__brand">ПАР</span><span>Карта гостя</span></div>
+          <div class="ticket__cups"><span class="cup is-done"></span><span class="cup is-done"></span><span class="cup is-done"></span><span class="cup is-done"></span><span class="cup"></span><span class="cup is-gift">в&nbsp;по&shy;да&shy;рок</span></div>
+          <div class="ticket__foot"><span>Ещё две чашки до подарка</span><span>№ 0427</span></div>
+        </div>
       </div>
     </div>
   </section>
@@ -221,7 +297,20 @@
           </form>
         </div>
       </div>
-      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1.3333"><img src="assets/img/photo-m61713362.webp" srcset="assets/img/photo-m61713362-500.webp 500w, assets/img/photo-m61713362-960.webp 960w, assets/img/photo-m61713362.webp 1280w" sizes="(max-width: 1023px) 100vw, 50vw" width="1280" height="853" alt="В латте вливают молоко, чашка в руке" loading="lazy" decoding="async" data-source="library-057" data-subject="hands" style="object-position: 50% 55%"></figure>
+      <div class="span-6 start-7 phone-col">
+        <div class="phone" role="img" aria-label="Предзаказ в Telegram-боте кофейни: флэт уайт к 8:40">
+          <div class="phone__screen">
+            <div class="phone__head"><span class="phone__ava">ПАР</span><span>ПАР · предзаказ<small>бот</small></span></div>
+            <div class="chat" data-chat>
+              <div class="msg">Доброе утро! Что приготовить?<div class="keys"><span>Капучино</span><span class="hit">Флэт уайт</span><span>V60</span></div></div>
+              <div class="msg msg--me">Флэт уайт, на овсяном</div>
+              <div class="msg">Ко скольки зайдёте?<div class="keys"><span>8:30</span><span class="hit">8:40</span><span>9:00</span></div></div>
+              <div class="msg msg--me">8:40</div>
+              <div class="msg">Готово: заказ №27 будет ждать на стойке в 8:40. Это ваша пятая чашка, до подарка одна.</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -262,5 +351,44 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script>
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A: the rolling word
+  const roll = document.querySelector('.roll');
+  if (roll && !still) {
+    const words = roll.dataset.words.split('|'), w = roll.firstElementChild; let i = 0;
+    setInterval(() => {
+      w.classList.add('is-out');
+      setTimeout(() => { i = (i + 1) % words.length; w.textContent = words[i]; w.classList.remove('is-out'); w.classList.add('is-pre');
+        void w.offsetWidth; w.classList.remove('is-pre'); }, 380);
+    }, 2800);
+  }
+  // C: the chat plays when the phone comes into view, then again every few seconds
+  const chat = document.querySelector('[data-chat]');
+  if (chat) {
+    const msgs = [...chat.children];
+    if (still) msgs.forEach(m => m.classList.add('on'));
+    else {
+      let timer = 0, playing = false;
+      const play = () => { msgs.forEach(m => m.classList.remove('on'));
+        msgs.forEach((m, k) => setTimeout(() => m.classList.add('on'), 500 + k * 1100));
+        timer = setTimeout(play, 500 + msgs.length * 1100 + 4000); };
+      new IntersectionObserver(([e]) => { if (e.isIntersecting && !playing) { playing = true; play(); }
+        else if (!e.isIntersecting && playing) { playing = false; clearTimeout(timer); } }, { threshold: .35 }).observe(chat);
+    }
+  }
+  // D: the guest card follows the pointer
+  const t = document.querySelector('[data-tilt]');
+  if (t && !still && matchMedia('(hover: hover)').matches) {
+    const zone = t.parentElement;
+    zone.addEventListener('pointermove', e => { const r = t.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      t.style.setProperty('--ry', ((x - .5) * 16).toFixed(2) + 'deg'); t.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+      t.style.setProperty('--mx', (x * 100).toFixed(1) + '%'); t.style.setProperty('--my', (y * 100).toFixed(1) + '%'); });
+    zone.addEventListener('pointerleave', () => { ['--rx', '--ry', '--mx', '--my'].forEach(p => t.style.removeProperty(p)); });
+  }
+})();
+</script>
 </body>
 </html>
